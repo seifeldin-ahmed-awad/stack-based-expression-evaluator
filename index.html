@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREFIX & POSTFIX CALCULATOR v1.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <div class="header">
+                <h1>PREFIX & POSTFIX CALCULATOR</h1>
+            </div>
+
+            <form id="calculatorForm">
+                <div class="form-group">
+                    <label for="mode">Select Mode:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="mode" value="1" checked>
+                            <span class="radio-label">Prefix</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="mode" value="2">
+                            <span class="radio-label">Postfix</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="expression">Enter Infix Expression:</label>
+                    <input 
+                        type="text" 
+                        id="expression" 
+                        placeholder="Example: (5+3)*2"
+                        required
+                    >
+                    <small class="info">Supported operators: + - * / ^ ( )</small>
+                </div>
+
+                <button type="submit" class="btn-calculate">Calculate</button>
+            </form>
+
+            <div id="output" class="output hidden">
+                <div class="result-box">
+                    <div class="result-item">
+                        <span class="label">Mode:</span>
+                        <span id="resultMode" class="value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Infix:</span>
+                        <span id="resultInfix" class="value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Prefix/Postfix:</span>
+                        <span id="resultConverted" class="value"></span>
+                    </div>
+                    <div class="result-item result-final">
+                        <span class="label">Result:</span>
+                        <span id="resultValue" class="value"></span>
+                    </div>
+                </div>
+                <button type="button" class="btn-clear" onclick="clearResults()">Clear Results</button>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+        </div>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
